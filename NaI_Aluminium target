@@ -1,0 +1,102 @@
+[ T i t l e ]
+input file for lecture about source Mat Al (Z=13) x1/2=5.69cm
+
+[ P a r a m e t e r s ]
+ icntl    =           0    # (D=0) 3:ECH 5:NOR 6:SRC 7,8:GSH 11:DSH 12:DUMP
+ maxcas   =       10000    # (D=10) number of particles per one batch
+ maxbch   =      100000    # (D=10) number of batches
+ file(1)  = c:/phits       # (D=c:/phits) PHITS install folder name
+ negs     =           1    # (D=-1) =-1:original, =0:No, =1:EGS, =2:EGS(HE)
+ e-mode   =           2    # (D=0) 0: Normal, 1: Event generator mode Ver.1, 2: Ver.2
+ emcnf    = 0.0
+ nonu     = 1
+ isaba    = 0
+ nucdata  = 0
+
+[ S o u r c e ]
+   s-type =   1             # axial source with energy spectrum
+     proj =  photon         # kind of incident particle         
+       r0 =  0.25
+       x0 =  0.0000        # (D=0.0) center position of x-axis [cm]
+       y0 =  0.0000        # (D=0.0) center position of y-axis [cm]
+       z0 =  0.0
+       z1 = -0.1
+      dir =  all           # z-direction of beam [cosine]
+$Pb-214
+       e0 =  1.8361
+
+[ M a t e r i a l ]
+MAT[1] 
+          Na      -0.152956
+          I       -0.844324
+          Tl      -0.002720
+MAT[2] 
+          Cs      -0.511097
+          I       -0.488019
+          Na      -0.000884
+MAT[3]
+          C       -0.000124
+          N       -0.755268
+          O       -0.231781
+          Ar      -0.012827
+MAT[4]	
+          Al      -1	  
+
+[ S u r f a c e ]
+ 1            pz     -0.1
+ 2            pz      0.0
+ 3            pz     10.0
+ 4            pz     20.0
+ 5            cz      0.25
+ 6            cz      5.0
+ 7            pz      4.31      
+ 999          so    100.0
+
+[ C e l l ]
+ 1          1 -3.667    3 -4 -6
+ 2          2 -1.0      1 -2 -5
+ 3          4 -2.7    -3 7 -6
+ 98         3 -0.001205 -999 #1  #2  #3
+ 99         -1          999
+
+[ T - T r a c k ]
+    title = Track Detection in xyz mesh
+     mesh =  xyz            # mesh type is xyz scoring mesh
+   x-type =    2            # x-mesh is linear given by xmin, xmax and nx
+       nx =  100            # number of x-mesh points
+     xmin =  -20.           # minimum value of x-mesh points
+     xmax =   20.           # maximum value of x-mesh points
+   y-type =    1            # y-mesh is given by the below data
+       ny =    1            # number of y-mesh points
+           -20.0  20.0
+   z-type =    2            # z-mesh is linear given by zmin, zmax and nz
+       nz =  100            # number of z-mesh points
+     zmin =  -20.           # minimum value of z-mesh points
+     zmax =   20.           # maximum value of z-mesh points
+   e-type =    1            # e-mesh is given by the below data
+       ne =    1            # number of e-mesh points
+            0.03  0.05
+     unit =    1            # unit is [1/cm^2/source]
+     axis =   xz            # axis of output
+     file = track_xz.out    # file name of output for the above axis
+     part =  all
+    gshow =    1            # 0: no 1:bnd, 2:bnd+mat, 3:bnd+reg 4:bnd+lat
+   epsout =    1            # (D=0) generate eps file by ANGEL
+
+[ T - Deposit ]
+    title = Energy (MeV)
+     mesh =  reg            # mesh type is region-wise
+      reg =  1
+     unit =  3              # 3: Number [1/source]; only for output=deposit
+   output =  deposit        # total deposit energy (F8)
+    y-txt = PHS
+     axis =   eng           # axis of output
+  e-type = 2
+     ne = 8002
+   emin = 0.0006
+   emax = 2.7987
+     file = deposit.out     # file name of output for the above axis
+     part =  all      
+   epsout =    1            # (D=0) generate eps file by ANGEL
+
+[ E n d ]
